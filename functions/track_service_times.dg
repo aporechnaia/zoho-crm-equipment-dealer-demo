@@ -1,0 +1,20 @@
+void automation.trackServiceTimes(int requestId)
+{
+	request = zoho.crm.getRecordById("Service_Requests",requestId.toLong());
+	status = request.get("Status");
+	now = zoho.currenttime.toString("yyyy-MM-dd'T'HH:mm:ss'+04:00'");
+	update = Map();
+	if(status != "New" && request.get("First_Response_At") == null)
+	{
+		update.put("First_Response_At",now);
+	}
+	if((status == "Resolved" || status == "Closed") && request.get("Resolved_At") == null)
+	{
+		update.put("Resolved_At",now);
+	}
+	if(update.size() > 0)
+	{
+		response = zoho.crm.updateRecord("Service_Requests",requestId.toLong(),update);
+		info "Service times update: " + response;
+	}
+}

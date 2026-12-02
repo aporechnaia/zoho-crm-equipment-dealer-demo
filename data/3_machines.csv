@@ -1,0 +1,13 @@
+Machine Name,Model,Serial Number,Category,Year,Engine Hours,Price,Status,Customer,Sold Date,Last Service Date,Next Service Due,Warranty Until,Description
+GF Terra 90 (GF-T90-24001),GF Terra 90,GF-T90-24001,Tractor,2024,120,68000,Sold,Sunny Ridge Farms,2026-09-15,,2027-03-15,2028-09-15,90 hp utility tractor with front loader
+GF Terra 120 (GF-T120-24017),GF Terra 120,GF-T120-24017,Tractor,2024,340,92500,Sold,Blue Valley Agro,2026-10-03,2026-10-25,2027-04-03,2028-10-03,120 hp row-crop tractor
+GF Terra 150 (GF-T150-25002),GF Terra 150,GF-T150-25002,Tractor,2025,15,118000,Reserved,,,,,,150 hp tractor with auto-steer
+GF Harvest X5 (GF-HX5-23008),GF Harvest X5,GF-HX5-23008,Combine Harvester,2023,860,245000,Sold,Oakfield Grain Co.,2026-07-20,2026-09-02,2027-01-20,2028-07-20,Mid-size combine - 25 ft header
+GF Harvest X7 (GF-HX7-25004),GF Harvest X7,GF-HX7-25004,Combine Harvester,2025,0,310000,In stock,,,,,,Flagship combine - 35 ft header
+GF Seedline 6 (GF-SL6-24031),GF Seedline 6,GF-SL6-24031,Seeder,2024,60,41500,In stock,,,,,,6 m pneumatic seeder
+GF Seedline 9 (GF-SL9-25011),GF Seedline 9,GF-SL9-25011,Seeder,2025,0,57800,Reserved,,,,,,9 m pneumatic seeder
+GF AquaSpray 3000 (GF-AS3-24019),GF AquaSpray 3000,GF-AS3-24019,Sprayer,2024,210,74900,Sold,Willow Creek Orchards,2026-08-11,,2027-02-11,2028-08-11,Trailed orchard sprayer - 3000 l tank
+GF AquaSpray 4500 (GF-AS45-25006),GF AquaSpray 4500,GF-AS45-25006,Sprayer,2025,0,96000,In stock,,,,,,Self-propelled sprayer - 4500 l tank
+GF RoundPro 160 (GF-RP160-24027),GF RoundPro 160,GF-RP160-24027,Baler,2024,95,38200,Sold,Riverbend Dairy,2026-11-05,,2027-05-05,2028-11-05,Round baler - 1.6 m bales
+GF RoundPro 180 (GF-RP180-25003),GF RoundPro 180,GF-RP180-25003,Baler,2025,0,44600,In stock,,,,,,Round baler - 1.8 m bales
+GF Terra 90 (GF-T90-25014),GF Terra 90,GF-T90-25014,Tractor,2025,0,69500,In stock,,,,,,90 hp utility tractor

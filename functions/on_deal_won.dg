@@ -1,0 +1,52 @@
+void automation.onDealWon(int dealId)
+{
+	deal = zoho.crm.getRecordById("Deals",dealId.toLong());
+	machine = deal.get("Machine");
+	if(machine == null)
+	{
+		info "Deal " + dealId + " has no machine, nothing to update";
+		return;
+	}
+	machineId = machine.get("id").toLong();
+	soldDate = zoho.currentdate;
+	nextServiceDate = soldDate.addMonth(6);
+	account = deal.get("Account_Name");
+	contact = deal.get("Contact_Name");
+	owner = deal.get("Owner");
+	machineUpdate = Map();
+	machineUpdate.put("Status","Sold");
+	machineUpdate.put("Sold_Date",soldDate.toString("yyyy-MM-dd"));
+	machineUpdate.put("Next_Service_Due",nextServiceDate.toString("yyyy-MM-dd"));
+	machineUpdate.put("Warranty_Until",soldDate.addYear(2).toString("yyyy-MM-dd"));
+	if(account != null)
+	{
+		machineUpdate.put("Customer",account.get("id"));
+	}
+	updateResponse = zoho.crm.updateRecord("Machines",machineId,machineUpdate);
+	info "Machine update: " + updateResponse;
+	dealUpdate = Map();
+	dealUpdate.put("Closing_Date",soldDate.toString("yyyy-MM-dd"));
+	zoho.crm.updateRecord("Deals",dealId.toLong(),dealUpdate);
+	serviceRequest = Map();
+	serviceRequest.put("Name","Scheduled maintenance - " + machine.get("name"));
+	serviceRequest.put("Machine",machineId);
+	serviceRequest.put("Type","Scheduled Maintenance");
+	serviceRequest.put("Priority","Medium");
+	serviceRequest.put("Status","New");
+	serviceRequest.put("Due_Date",nextServiceDate.toString("yyyy-MM-dd"));
+	serviceRequest.put("Description","First scheduled maintenance, created automatically when deal " + deal.get("Deal_Name") + " was won.");
+	if(account != null)
+	{
+		serviceRequest.put("Customer",account.get("id"));
+	}
+	if(contact != null)
+	{
+		serviceRequest.put("Contact",contact.get("id"));
+	}
+	if(owner != null)
+	{
+		serviceRequest.put("Sales_Rep",owner.get("id"));
+	}
+	createResponse = zoho.crm.createRecord("Service_Requests",serviceRequest);
+	info "Service request: " + createResponse;
+}

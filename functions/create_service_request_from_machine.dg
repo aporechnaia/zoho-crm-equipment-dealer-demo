@@ -1,0 +1,41 @@
+string button.createServiceRequestFromMachine(String machineId)
+{
+	machine = zoho.crm.getRecordById("Machines",machineId.toLong());
+	today = zoho.currentdate;
+	request = Map();
+	request.put("Name","Service request - " + machine.get("Name"));
+	request.put("Machine",machineId.toLong());
+	request.put("Priority","Medium");
+	request.put("Status","New");
+	request.put("Due_Date",today.addDay(3).toString("yyyy-MM-dd"));
+	requestType = "Repair";
+	warrantyUntil = machine.get("Warranty_Until");
+	if(warrantyUntil != null && warrantyUntil.toString().replaceAll("-","").toLong() >= today.toString("yyyyMMdd").toLong())
+	{
+		requestType = "Warranty";
+	}
+	request.put("Type",requestType);
+	customer = machine.get("Customer");
+	if(customer != null)
+	{
+		accountId = customer.get("id").toLong();
+		request.put("Customer",accountId);
+		account = zoho.crm.getRecordById("Accounts",accountId);
+		accountOwner = account.get("Owner");
+		if(accountOwner != null)
+		{
+			request.put("Sales_Rep",accountOwner.get("id"));
+		}
+		contacts = zoho.crm.getRelatedRecords("Contacts","Accounts",accountId);
+		if(contacts.size() > 0)
+		{
+			request.put("Contact",contacts.get(0).get("id"));
+		}
+	}
+	response = zoho.crm.createRecord("Service_Requests",request);
+	if(response.get("id") != null)
+	{
+		return "Service request created (" + requestType + "), due in 3 days.";
+	}
+	return "Could not create service request: " + response;
+}
